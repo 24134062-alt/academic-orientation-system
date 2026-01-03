@@ -1,0 +1,619 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{array}
+
+\geometry{margin=2.5cm}
+
+% Colors
+\definecolor{primaryblue}{RGB}{41, 98, 255}
+\definecolor{successgreen}{RGB}{34, 197, 94}
+\definecolor{warningorange}{RGB}{249, 115, 22}
+\definecolor{dangerred}{RGB}{239, 68, 68}
+\definecolor{lightgray}{RGB}{243, 244, 246}
+
+% Title formatting
+\titleformat{\section}{\Large\bfseries\color{primaryblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Academic Orientation System}
+\fancyhead[R]{\small Proposal v1.0}
+\fancyfoot[C]{\thepage}
+
+% Custom boxes
+\newtcolorbox{infobox}{colback=blue!5!white,colframe=primaryblue,title=}
+\newtcolorbox{warningbox}{colback=orange!5!white,colframe=warningorange,title=}
+\newtcolorbox{successbox}{colback=green!5!white,colframe=successgreen,title=}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries\color{primaryblue} HỆ THỐNG ĐỊNH HƯỚNG\\[0.3cm] HỌC THUẬT \& NGHỀ NGHIỆP}
+    
+    \vspace{0.5cm}
+    {\Large Academic Orientation System}
+    
+    \vspace{2cm}
+    
+    \begin{tcolorbox}[colback=lightgray,colframe=lightgray,width=0.8\textwidth]
+        \centering\large\itshape
+        ``Không phải nền tảng học online,\\
+        mà là hệ thống giúp người học biết mình thiếu gì,\\
+        nên làm gì tiếp theo để đến được mục tiêu.''
+    \end{tcolorbox}
+    
+    \vspace{2cm}
+    
+    {\large\bfseries PROPOSAL DỰ ÁN}
+    
+    \vspace{1cm}
+    
+    {\large Phiên bản: 1.0}\\[0.3cm]
+    {\large Ngày: 30/12/2025}
+    
+    \vfill
+\end{titlepage}
+
+% Table of Contents
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{TỔNG QUAN DỰ ÁN}
+%==============================================================================
+
+\subsection{Vấn Đề Cốt Lõi}
+
+\subsubsection{Đối Tượng Mục Tiêu}
+\begin{itemize}
+    \item Học sinh lớp 12 (chuẩn bị vào đại học)
+    \item Sinh viên năm 1 -- năm 3 (đang trong quá trình học tập)
+\end{itemize}
+
+\subsubsection{Các Vấn Đề Chung}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Vấn đề} & \textbf{Mô tả chi tiết} \\
+\hline
+Thiếu định hướng & Chọn ngành/học ngành thiếu định hướng dài hạn \\
+\hline
+Học mà không hiểu & Học nhiều nhưng không hiểu ứng dụng, không biết phục vụ mục tiêu nào \\
+\hline
+Không biết phù hợp & Không biết mình phù hợp con đường nào \\
+\hline
+Thiếu phương án B & Nếu thất bại ở phương án A thì còn phương án B, C không? \\
+\hline
+\end{tabular}
+\caption{Các vấn đề của người học hiện nay}
+\end{table}
+
+\begin{warningbox}
+\textbf{Kết luận:} Thiếu một hệ thống ``bản đồ học thuật -- nghề nghiệp'' cá nhân hóa.
+\end{warningbox}
+
+\subsection{Vision \& Mission}
+
+\textbf{Vision:} Xây dựng hệ sinh thái định hướng học thuật toàn diện giúp người học đạt được mục tiêu học tập và nghề nghiệp.
+
+\textbf{Mission:}
+\begin{itemize}
+    \item Giúp xác định mục tiêu rõ ràng
+    \item Vẽ con đường đi đến mục tiêu
+    \item Cung cấp nhiều nhánh thay thế (Plan B, C, D...)
+    \item Hướng dẫn cụ thể: học môn gì, làm project gì, tham gia hoạt động nào
+\end{itemize}
+
+%==============================================================================
+\section{4 KHỐI CHỨC NĂNG CHÍNH}
+%==============================================================================
+
+\subsection{Khối 1: Mạng Xã Hội Học Thuật}
+
+\begin{infobox}
+\textbf{Vai trò:} Cộng đồng -- Động lực -- Chia sẻ định hướng
+\end{infobox}
+
+\textbf{Chức năng chính:}
+\begin{itemize}
+    \item Hồ sơ học thuật cá nhân
+    \item Chia sẻ lộ trình học, kinh nghiệm môn học, góc học tập
+    \item Kết nối Mentor, Giảng viên, người cùng mục tiêu
+\end{itemize}
+
+\subsection{Khối 2: Định Hướng Học Thuật (CORE -- TRÁI TIM)}
+
+Đây là \textbf{logic trung tâm} của toàn hệ thống.
+
+\subsubsection{a. Nhập Mục Tiêu}
+Ví dụ các mục tiêu người dùng có thể nhập:
+\begin{itemize}
+    \item Xin học bổng du học
+    \item Làm nghiên cứu (Research)
+    \item Làm việc tại công ty X
+    \item Thi học thuật / kỹ thuật
+\end{itemize}
+
+\subsubsection{b. Phân Rã Thành Điều Kiện}
+Ví dụ với mục tiêu ``Xin học bổng'':
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Điều kiện} & \textbf{Yêu cầu} \\
+\hline
+GPA & $\geq$ 3.5/4.0 \\
+Research & Có ít nhất 1 publication \\
+Project & 2-3 personal projects \\
+Thesis & Hoàn thành tốt \\
+Thư giới thiệu & 2-3 thư từ giảng viên \\
+Ngoại ngữ & IELTS 7.0+ hoặc TOEFL 100+ \\
+\hline
+\end{tabular}
+\caption{Ví dụ phân rã điều kiện cho mục tiêu ``Xin học bổng''}
+\end{table}
+
+\subsubsection{c. Decision Tree (Cây Định Hướng)}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4cm, level distance=2cm},
+    level 2/.style={sibling distance=2.5cm, level distance=2cm},
+    every node/.style={rectangle, draw, rounded corners, align=center, minimum width=2cm, minimum height=0.8cm}
+]
+\node[fill=primaryblue!20] {Mục tiêu:\\Du học}
+    child {node[fill=successgreen!20] {GPA cao}
+        child {node[fill=successgreen!30] {Con đường\\lý tưởng}}
+    }
+    child {node[fill=warningorange!20] {GPA\\trung bình}
+        child {node {Tăng\\Research}}
+    }
+    child {node[fill=dangerred!20] {GPA thấp}
+        child {node {Cuộc thi\\học thuật}}
+        child {node {Project\\chuyên sâu}}
+    };
+\end{tikzpicture}
+\end{center}
+
+\begin{successbox}
+\textbf{Điểm khác biệt:} Có con đường lý tưởng VÀ nhiều nhánh thay thế khi gặp khó khăn.
+\end{successbox}
+
+\subsection{Khối 3: Học Tập, Folder \& Quản Lý Thời Gian}
+
+\subsubsection{Folder Học Tập Tự Động}
+Hệ thống tự động tạo cấu trúc folder dựa trên mục tiêu:
+
+\begin{verbatim}
+/Goal_DuHoc/
+├── Semester_1/
+│   ├── Math_101/
+│   │   ├── Videos/
+│   │   ├── Documents/
+│   │   ├── Assignments/
+│   │   └── Projects/
+│   └── English/
+├── Research/
+│   ├── Papers/
+│   └── Notes/
+└── Competitions/
+\end{verbatim}
+
+\subsubsection{Quản Lý Thời Gian}
+\begin{itemize}
+    \item \textbf{Input:} Lịch học, lịch làm việc, thời gian rảnh
+    \item \textbf{Output:}
+    \begin{itemize}
+        \item Xếp lịch học linh hoạt
+        \item Nhắc bài tập, giữa kỳ, cuối kỳ
+        \item Kết nối Google Calendar / Gmail
+    \end{itemize}
+\end{itemize}
+
+\subsection{Khối 4: Project, Cuộc Thi \& Trải Nghiệm}
+
+\subsubsection{Project Workspace}
+\begin{itemize}
+    \item Code repository
+    \item Documentation
+    \item Research notes
+    \item Gắn với môn học, mục tiêu, research
+\end{itemize}
+
+\subsubsection{Hệ Thống Đề Xuất Cuộc Thi}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Tiêu chí phân loại} & \textbf{Ví dụ} \\
+\hline
+Phạm vi & Trong nước, Quốc tế \\
+Trạng thái & Sắp mở, Đang diễn ra, Sắp deadline \\
+Ngành học & CNTT, Kinh tế, Y khoa... \\
+Trình độ & THPT, Đại học, Cao học \\
+Mục tiêu & Research, Học bổng, CV nghề nghiệp \\
+\hline
+\end{tabular}
+\caption{Tiêu chí phân loại cuộc thi}
+\end{table}
+
+\begin{infobox}
+\textbf{Logic đề xuất gắn với định hướng:}\\
+Người dùng: GPA thấp + Mục tiêu: Du học \\
+$\Rightarrow$ Hệ thống đề xuất: Academic Competition, Research Challenge, Hackathon học thuật
+\end{infobox}
+
+\begin{successbox}
+\textbf{Điểm quan trọng:} Cuộc thi = cách bù hồ sơ học thuật, không phải hoạt động rời rạc.
+\end{successbox}
+
+%==============================================================================
+\section{KHÓA HỌC \& MÔ HÌNH KINH DOANH}
+%==============================================================================
+
+\subsection{Đặc Điểm Khóa Học}
+\begin{itemize}
+    \item \textbf{Không đại trà} -- là thành phần trong lộ trình học thuật
+    \item Được đề xuất dựa trên mục tiêu và khoảng thiếu hụt của người dùng
+\end{itemize}
+
+\subsection{Xác Thực Giảng Viên (Bắt Buộc)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Yêu cầu} & \textbf{Mô tả} \\
+\hline
+Trình độ học vấn & Bằng cấp được xác minh \\
+Công trình nghiên cứu & Publications có DOI/ISBN \\
+Nơi công tác & Trường đại học/Công ty uy tín \\
+Email học thuật & Email .edu hoặc corporate \\
+\hline
+\end{tabular}
+\caption{Yêu cầu xác thực giảng viên}
+\end{table}
+
+\begin{warningbox}
+Chỉ \textbf{Verified Instructor} mới được: mở khóa học, làm mentor, xuất hiện trong recommendation.
+\end{warningbox}
+
+\subsection{Mô Hình Kiếm Tiền}
+
+\begin{enumerate}
+    \item \textbf{Revenue Share:} Chia sẻ doanh thu khóa học (70/30)
+    \item \textbf{Premium Package:} Gói subscription cho sinh viên ($5-10$/tháng)
+    \item \textbf{Mentor 1-1:} Booking mentor sessions
+    \item \textbf{B2B:} Hợp tác trường đại học, lab, công ty
+\end{enumerate}
+
+%==============================================================================
+\section{KIẾN TRÚC HỆ THỐNG}
+%==============================================================================
+
+\subsection{Tổng Quan Kiến Trúc}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={rectangle, draw, rounded corners, minimum width=2.2cm, minimum height=1cm, align=center, font=\small},
+    layer/.style={rectangle, draw, minimum width=14cm, minimum height=2cm, fill=lightgray}
+]
+
+% Frontend Layer
+\node[layer, fill=blue!10] at (0,6) {};
+\node[font=\bfseries] at (-6,6) {Frontend};
+\node[box, fill=white] at (-4,6) {Dashboard};
+\node[box, fill=white] at (-1.5,6) {Roadmap};
+\node[box, fill=white] at (1,6) {Folders};
+\node[box, fill=white] at (3.5,6) {Courses};
+\node[box, fill=white] at (6,6) {Competitions};
+
+% Backend Layer
+\node[layer, fill=green!10] at (0,4) {};
+\node[font=\bfseries] at (-6,4) {Backend};
+\node[box, fill=white] at (-4.5,4) {Academic\\Engine};
+\node[box, fill=white] at (-2,4) {Course\\Engine};
+\node[box, fill=white] at (0.5,4) {Competition\\Engine};
+\node[box, fill=white] at (3,4) {Verification\\Service};
+\node[box, fill=white] at (5.5,4) {Recommendation\\System};
+
+% Data Layer
+\node[layer, fill=orange!10] at (0,2) {};
+\node[font=\bfseries] at (-6,2) {Data};
+\node[box, fill=white] at (-4,2) {Academic\\KB};
+\node[box, fill=white] at (-1.5,2) {Course\\DB};
+\node[box, fill=white] at (1,2) {Competition\\DB};
+\node[box, fill=white] at (3.5,2) {User\\DB};
+\node[box, fill=white] at (6,2) {Project\\Storage};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Tech Stack Đề Xuất}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Lý do} \\
+\hline
+Frontend & Next.js + TailwindCSS & SSR, SEO tốt, ecosystem lớn \\
+Visualization & React Flow / D3.js & Decision Tree visualization \\
+Backend & Node.js / Python FastAPI & Linh hoạt, AI integration dễ \\
+Database & PostgreSQL + Redis & Relational + Caching \\
+AI & Claude API / Gemini API & Phân tích mục tiêu, đề xuất \\
+Auth & Clerk / NextAuth & Nhanh, bảo mật \\
+Hosting & Vercel + Railway & Free tier, dễ deploy \\
+\hline
+\end{tabular}
+\caption{Tech stack đề xuất}
+\end{table}
+
+%==============================================================================
+\section{TÍCH HỢP AI}
+%==============================================================================
+
+\subsection{Vai Trò AI Trong Hệ Thống}
+
+\begin{enumerate}
+    \item \textbf{Decision Tree Generator:} AI phân tích mục tiêu $\rightarrow$ đề xuất lộ trình
+    \item \textbf{AI Mentor Chatbot:} Trả lời câu hỏi về học bổng, ngành học
+    \item \textbf{Phân tích hồ sơ:} ``Bạn thiếu gì để đạt mục tiêu X?''
+    \item \textbf{Personalized Recommendations:} Đề xuất cuộc thi/khóa học phù hợp
+\end{enumerate}
+
+\subsection{Chi Phí AI API}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Số users} & \textbf{Requests/ngày} & \textbf{Chi phí/tháng} \\
+\hline
+100 users & $\sim$500 requests & \$5-15 \\
+1,000 users & $\sim$5,000 requests & \$30-80 \\
+10,000 users & $\sim$50,000 requests & \$200-500 \\
+\hline
+\end{tabular}
+\caption{Ước tính chi phí AI API}
+\end{table}
+
+%==============================================================================
+\section{ĐÁNH GIÁ THỊ TRƯỜNG}
+%==============================================================================
+
+\subsection{Điểm Mạnh}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Điểm mạnh} & \textbf{Lý do} \\
+\hline
+Giải quyết pain point thực & Sinh viên VN thật sự thiếu định hướng \\
+Decision Tree là differentiator & Chưa có ai làm ``bản đồ học thuật cá nhân hóa'' tại VN \\
+Không cạnh tranh trực tiếp & Khác Coursera (khóa học) và LinkedIn (network) \\
+Cuộc thi tích hợp lộ trình & Feature độc đáo \\
+Verified Instructor & Tạo niềm tin + rào cản entry \\
+\hline
+\end{tabular}
+\caption{Điểm mạnh của dự án}
+\end{table}
+
+\subsection{Thách Thức \& Rủi Ro}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{3.5cm}|p{5cm}|p{4.5cm}|}
+\hline
+\textbf{Thách thức} & \textbf{Mô tả} & \textbf{Giải pháp} \\
+\hline
+Cold Start Problem & Người dùng cần data, data cần người dùng & Bắt đầu với 1-2 ngành cụ thể \\
+\hline
+Đối thủ tiềm năng & Ybox, TopCV, Discord communities, ChatGPT & Tập trung vào Decision Tree core \\
+\hline
+Monetization khó & Sinh viên VN nhạy cảm giá & Freemium mạnh + B2B sớm \\
+\hline
+Dữ liệu chất lượng & Thông tin thay đổi liên tục & User-generated content + team cập nhật \\
+\hline
+\end{tabular}
+\caption{Thách thức và giải pháp}
+\end{table}
+
+\subsection{Đánh Giá Tổng Quan}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Tiêu chí} & \textbf{Điểm (1-10)} & \textbf{Ghi chú} \\
+\hline
+Pain point & 9/10 & Có thật, rõ ràng \\
+Solution fit & 8/10 & Decision Tree là core value tốt \\
+Differentiation & 7/10 & Khác biệt nhưng có thể copy \\
+Monetization & 5/10 & Khó với SV, cần B2B \\
+Execution & 6/10 & Cần team + data \\
+\hline
+\textbf{Trung bình} & \textbf{7/10} & \\
+\hline
+\end{tabular}
+\caption{Đánh giá tổng quan dự án}
+\end{table}
+
+%==============================================================================
+\section{LỘ TRÌNH TRIỂN KHAI}
+%==============================================================================
+
+\subsection{Giai Đoạn 1: MVP (6-8 tuần)}
+
+\begin{itemize}
+    \item[$\square$] Nhập mục tiêu học thuật
+    \item[$\square$] Decision Tree cơ bản
+    \item[$\square$] Folder học tập tự động
+    \item[$\square$] Đề xuất cuộc thi + project
+    \item[$\square$] AI integration cơ bản
+\end{itemize}
+
+\textbf{Không bao gồm:} Mạng xã hội (để Phase 3)
+
+\subsection{Giai Đoạn 2: Enhancement (2 tháng)}
+
+\begin{itemize}
+    \item[$\square$] Khóa học + Verified Instructor
+    \item[$\square$] Lịch học \& Calendar sync
+    \item[$\square$] Email/Push notification
+    \item[$\square$] Mobile responsive
+\end{itemize}
+
+\subsection{Giai Đoạn 3: Scale (3 tháng)}
+
+\begin{itemize}
+    \item[$\square$] Cộng đồng \& Social features
+    \item[$\square$] Mentor matching
+    \item[$\square$] Workspace nâng cao
+    \item[$\square$] Analytics dashboard
+\end{itemize}
+
+\subsection{Timeline Chi Tiết MVP}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|p{6cm}|p{5cm}|}
+\hline
+\textbf{Tuần} & \textbf{Công việc} & \textbf{Output} \\
+\hline
+1 & Setup project, Database schema, Auth & Skeleton chạy được \\
+2 & Goal input form, User profile & User nhập được mục tiêu \\
+3 & Decision Tree engine + visualization & Hiển thị được cây lộ trình \\
+4 & Competition/Course recommender & Đề xuất dựa trên mục tiêu \\
+5 & Smart Folders, Dashboard & UI hoàn chỉnh \\
+6 & Testing, Fix bugs, Deploy & Demo live \\
+\hline
+\end{tabular}
+\caption{Timeline chi tiết cho MVP}
+\end{table}
+
+%==============================================================================
+\section{MVP -- 5 CHỨC NĂNG SỐNG CÒN}
+%==============================================================================
+
+\begin{enumerate}
+    \item \textbf{Goal Setting:} Nhập và lưu mục tiêu học thuật
+    \item \textbf{Decision Tree:} Vẽ lộ trình với các nhánh thay thế
+    \item \textbf{Smart Folders:} Tự động tạo cấu trúc folder từ mục tiêu
+    \item \textbf{Competition Recommender:} Đề xuất cuộc thi phù hợp
+    \item \textbf{Progress Tracker:} Theo dõi tiến độ \% hoàn thành
+\end{enumerate}
+
+%==============================================================================
+\section{NGUỒN LỰC CẦN THIẾT}
+%==============================================================================
+
+\subsection{Nhân Sự}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Role} & \textbf{Công việc} & \textbf{Bắt buộc?} \\
+\hline
+Frontend Dev & Dashboard, Decision Tree UI & Có \\
+Backend Dev & API, Database, Logic & Có \\
+UI/UX Designer & Wireframe, mockup & Nice to have \\
+Data Entry & Nhập cuộc thi, khóa học & Có thể tự làm \\
+\hline
+\end{tabular}
+\caption{Nguồn nhân sự cần thiết}
+\end{table}
+
+\subsection{Chi Phí Ước Tính}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Hạng mục} & \textbf{Chi phí} \\
+\hline
+Domain & \$10-15/năm \\
+Hosting & Free (Vercel + Railway tier miễn phí) \\
+Design tools & Free (Figma) \\
+AI API & Free tier đủ cho demo \\
+Thuê designer (nếu cần) & \$100-300 \\
+\hline
+\textbf{Tổng MVP} & \textbf{\$0-50} \\
+\hline
+\end{tabular}
+\caption{Chi phí ước tính cho MVP}
+\end{table}
+
+%==============================================================================
+\section{ĐỀ XUẤT TIẾP THEO}
+%==============================================================================
+
+\subsection{Khuyến Nghị Chiến Lược}
+
+\begin{enumerate}
+    \item \textbf{Làm MVP siêu gọn:} Validate idea nhanh với 50-100 users thực
+    \item \textbf{Focus 1 ngành:} Ví dụ ``Du học CNTT'' -- làm sâu, làm hay
+    \item \textbf{Partnership sớm:} CLB sinh viên, group Facebook học bổng
+    \item \textbf{Content marketing:} Blog/Video về lộ trình -- kéo organic traffic
+    \item \textbf{Freemium mạnh:} Free phải đủ tốt để viral
+\end{enumerate}
+
+\subsection{Next Steps Cụ Thể}
+
+\begin{itemize}
+    \item[$\square$] Thiết kế Database Schema
+    \item[$\square$] Wireframe UI/UX
+    \item[$\square$] Prototype Decision Tree engine
+    \item[$\square$] Xây dựng Competition database (30-50 cuộc thi)
+    \item[$\square$] User testing với 10 sinh viên
+\end{itemize}
+
+%==============================================================================
+\section{KẾT LUẬN}
+%==============================================================================
+
+\begin{center}
+\begin{tcolorbox}[colback=primaryblue!10,colframe=primaryblue,width=0.9\textwidth]
+\centering\Large\bfseries
+``Đây không phải nền tảng học online.\\[0.3cm]
+Mà là hệ thống giúp người học biết mình thiếu gì,\\
+nên làm gì tiếp theo để đến được mục tiêu.''
+\end{tcolorbox}
+\end{center}
+
+\vspace{1cm}
+
+\textbf{Verdict:} Idea ĐỦ để thử nghiệm, cần validate với MVP trước khi scale.
+
+\vspace{2cm}
+
+\begin{flushright}
+\textbf{Người lập proposal:} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\\[1cm]
+\textbf{Ngày:} 30/12/2025
+\end{flushright}
+
+\end{document}

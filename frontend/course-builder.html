@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Builder - AcadPath</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/course-builder.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="courses.html" class="nav-item active">Courses</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <!-- Header -->
+            <header class="builder-header">
+                <div>
+                    <h1 id="courseTitle">New Course</h1>
+                    <p class="subtitle">Build your course curriculum</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-secondary" onclick="window.location.href='courses.html'">❌ Cancel</button>
+                    <button class="btn-primary" id="saveDraftBtn">💾 Save Draft</button>
+                    <button class="btn-accent" id="publishBtn">🚀 Publish Course</button>
+                </div>
+            </header>
+
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span>Basic Info</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span>Curriculum</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span>Preview</span>
+                </div>
+            </div>
+
+            <!-- Step Content -->
+            <div class="builder-content">
+                <!-- Step 1: Basic Info (Already filled from previous page) -->
+                <div class="step-content active" data-step="1">
+                    <div class="info-card">
+                        <h2>✅ Basic Information Complete</h2>
+                        <p>You can edit these details later from course settings.</p>
+                        <button class="btn-primary" onclick="nextStep(2)">Continue to Curriculum →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Curriculum Builder -->
+                <div class="step-content" data-step="2">
+                    <div class="curriculum-builder">
+                        <div class="builder-sidebar">
+                            <h3>📚 Course Structure</h3>
+                            <button class="btn-add-module" id="addModuleBtn">
+                                + Add Module
+                            </button>
+                            <div id="modulesList" class="modules-list">
+                                <!-- Modules will be added here dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="builder-editor">
+                            <div id="editorPlaceholder" class="editor-placeholder">
+                                <p>👈 Click "Add Module" to start building your course curriculum</p>
+                            </div>
+                            <div id="moduleEditor" class="module-editor" style="display: none;">
+                                <!-- Module editor content -->
+                            </div>
+                            <div id="lessonEditor" class="lesson-editor" style="display: none;">
+                                <!-- Lesson editor content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Preview -->
+                <div class="step-content" data-step="3">
+                    <div class="preview-container">
+                        <h2>📖 Course Preview</h2>
+                        <div id="coursePreview"></div>
+                        <div style="margin-top: 24px; display: flex; gap: 12px;">
+                            <button class="btn-secondary" onclick="prevStep(2)">← Back to Edit</button>
+                            <button class="btn-accent" id="finalPublishBtn">🚀 Publish Course</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/platform-api.js"></script>
+    <script src="src/utils/course-builder.js"></script>
+</body>
+
+</html>

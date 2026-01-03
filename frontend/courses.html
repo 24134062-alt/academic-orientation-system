@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Courses</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/courses.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item active">Courses</a>
+                    <a href="create-course.html" class="nav-item">Sell Course</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>Courses</h1>
+                    <p class="subtitle">Browse and discover courses</p>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <a href="create-course.html" class="btn-create-course"
+                        style="background: var(--accent); color: var(--bg-primary); padding: 10px 20px; border-radius: var(--radius); font-weight: 600; text-decoration: none; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                        <span>+</span> Sell Your Course
+                    </a>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search courses...">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Categories -->
+            <section class="categories" id="courseCategories">
+                <button class="category-btn active">All</button>
+                <!-- Categories will be loaded dynamically -->
+            </section>
+
+            <!-- Featured Courses -->\r
+            <section class="courses-section">
+                <div class="section-header">
+                    <h2>🎓 All Free Courses</h2>
+                    <span id="courseCount" style="color: var(--text-secondary); font-size: 14px;">Loading...</span>
+                </div>
+
+                <div id="coursesGrid" class="courses-grid">
+                    <!-- Courses will be loaded here -->
+                    <p style="color: var(--text-secondary); padding: 40px; text-align: center;">Loading courses...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/courses.js"></script>
+</body>
+
+</html>

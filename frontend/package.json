@@ -1,0 +1,13 @@
+{
+    "name": "acadpath-frontend",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "npx serve .",
+        "build": "echo 'Static site, no build needed'",
+        "start": "npx serve ."
+    },
+    "devDependencies": {
+        "serve": "^14.2.0"
+    }
+}

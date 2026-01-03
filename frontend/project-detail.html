@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Project Detail</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/projects.css">
+    <link rel="stylesheet" href="src/styles/project-detail.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item active">Projects</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Back Button & Header -->
+            <div class="project-detail-header">
+                <button class="btn-back" onclick="window.location.href='projects.html'">
+                    ← Back to Projects
+                </button>
+                <div class="project-header-actions">
+                    <button class="btn-secondary" id="editProjectBtn">✏️ Edit</button>
+                    <button class="btn-secondary" id="shareProjectBtn">🔗 Share</button>
+                    <button class="btn-danger" id="deleteProjectBtn">🗑️ Delete</button>
+                </div>
+            </div>
+
+            <!-- Project Overview Card -->
+            <section class="project-overview-card" id="projectOverview">
+                <!-- Will be populated by JS -->
+            </section>
+
+            <!-- Tabs Navigation -->
+            <nav class="detail-tabs">
+                <button class="detail-tab active" data-tab="tasks">📋 Tasks</button>
+                <button class="detail-tab" data-tab="milestones">🎯 Milestones</button>
+                <button class="detail-tab" data-tab="timeline">📅 Timeline</button>
+                <button class="detail-tab" data-tab="files">📁 Files</button>
+                <button class="detail-tab" data-tab="team">👥 Team</button>
+                <button class="detail-tab" data-tab="activity">📊 Activity</button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Tasks Tab -->
+                <div class="tab-pane active" id="tasks-pane">
+                    <div class="pane-header">
+                        <h2>Tasks</h2>
+                        <button class="btn-primary" id="addTaskBtn">+ Add Task</button>
+                    </div>
+                    <div id="tasksContainer">
+                        <!-- Tasks will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Milestones Tab -->
+                <div class="tab-pane" id="milestones-pane">
+                    <div class="pane-header">
+                        <h2>Milestones</h2>
+                        <button class="btn-primary" id="addMilestoneBtn">+ Add Milestone</button>
+                    </div>
+                    <div id="milestonesContainer">
+                        <!-- Milestones will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Timeline Tab -->
+                <div class="tab-pane" id="timeline-pane">
+                    <div class="pane-header">
+                        <h2>Project Timeline</h2>
+                    </div>
+                    <div id="timelineContainer">
+                        <!-- Timeline will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Files Tab -->
+                <div class="tab-pane" id="files-pane">
+                    <div class="pane-header">
+                        <h2>Files & Resources</h2>
+                        <button class="btn-primary" id="uploadFileBtn">📤 Upload File</button>
+                    </div>
+                    <div id="filesContainer">
+                        <!-- Files will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Team Tab -->
+                <div class="tab-pane" id="team-pane">
+                    <div class="pane-header">
+                        <h2>Team Members</h2>
+                        <button class="btn-primary" id="addMemberBtn">+ Add Member</button>
+                    </div>
+                    <div id="teamContainer">
+                        <!-- Team members will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Activity Tab -->
+                <div class="tab-pane" id="activity-pane">
+                    <div class="pane-header">
+                        <h2>Activity Log</h2>
+                    </div>
+                    <div id="activityContainer">
+                        <!-- Activity log will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/project-detail.js"></script>
+</body>
+
+</html>

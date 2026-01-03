@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Goals</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/goals.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item active">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>My Goals</h1>
+                    <p class="subtitle">Track your academic and career objectives</p>
+                </div>
+                <button class="btn-primary">+ Add Goal</button>
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Goals</div>
+                    <div class="stat-value" id="totalGoalsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">In Progress</div>
+                    <div class="stat-value" id="inProgressGoalsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="completedGoalsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Avg Progress</div>
+                    <div class="stat-value" id="avgProgressValue">0%</div>
+                </div>
+            </section>
+
+            <!-- Primary Goal -->
+            <section class="goal-section primary-goal">
+                <div class="section-header">
+                    <h2>🎯 Primary Goal</h2>
+                    <span class="priority-badge high">High Priority</span>
+                </div>
+
+                <div class="primary-goal-card" id="primaryGoalContainer">
+                    <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        No primary goal set. Add a goal to track your progress!
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other Goals -->
+            <section class="goal-section">
+                <div class="section-header">
+                    <h2>Other Goals</h2>
+                    <div class="filter-tabs small">
+                        <button class="tab active">All</button>
+                        <button class="tab">Active</button>
+                        <button class="tab">Completed</button>
+                    </div>
+                </div>
+
+                <div class="goals-grid" id="otherGoalsGrid">
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                        Loading goals...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Suggested Goals -->
+            <section class="goal-section">
+                <div class="section-header">
+                    <h2>💡 Suggested Goals</h2>
+                    <span class="ai-badge">AI Recommended</span>
+                </div>
+
+                <div class="suggested-goals">
+                    <div class="suggested-goal">
+                        <span class="suggested-icon">💻</span>
+                        <div class="suggested-info">
+                            <h4>Complete ML Specialization</h4>
+                            <p>Based on your Study Abroad goal and current courses</p>
+                        </div>
+                        <button class="btn-add">+ Add</button>
+                    </div>
+                    <div class="suggested-goal">
+                        <span class="suggested-icon">🏢</span>
+                        <div class="suggested-info">
+                            <h4>Get Software Engineering Internship</h4>
+                            <p>Strengthen your application with practical experience</p>
+                        </div>
+                        <button class="btn-add">+ Add</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/global-handlers.js"></script>
+    <script src="src/utils/goals.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const goals = await AcadPath.api.getGoals('user_1');
+                console.log('Goals loaded:', goals);
+
+                if (!goals || goals.length === 0) {
+                    console.warn('No goals found');
+                    return;
+                }
+
+                // Update stats
+                const total = goals.length;
+                const completed = goals.filter(g => g.progress === 100).length;
+                const inProgress = goals.filter(g => g.progress > 0 && g.progress < 100).length;
+                const avgProgress = Math.round(goals.reduce((sum, g) => sum + g.progress, 0) / total);
+
+                document.querySelectorAll('.stat-value')[0].textContent = total;
+                document.querySelectorAll('.stat-value')[1].textContent = inProgress;
+                document.querySelectorAll('.stat-value')[2].textContent = completed;
+                document.querySelectorAll('.stat-value')[3].textContent = avgProgress + '%';
+
+                // Find primary goal
+                const primaryGoal = goals.find(g => g.is_primary);
+                if (primaryGoal) {
+                    renderPrimaryGoal(primaryGoal);
+                }
+
+                // Render other goals
+                const otherGoals = goals.filter(g => !g.is_primary);
+                if (otherGoals.length > 0) {
+                    renderOtherGoals(otherGoals);
+                }
+            } catch (error) {
+                console.error('Failed to load goals:', error);
+            }
+        });
+
+        function renderPrimaryGoal(goal) {
+            const card = document.querySelector('.primary-goal-card');
+            if (!card) return;
+
+            // Update title and description
+            card.querySelector('.goal-title h3').textContent = goal.title;
+            card.querySelector('.goal-title p').textContent = goal.description || '';
+
+            // Update progress
+            const progressFill = card.querySelector('.progress-fill');
+            progressFill.style.width = goal.progress + '%';
+            card.querySelector('.progress-labels span:nth-child(2)').textContent = goal.progress + '%';
+            card.querySelector('.goal-meta span:nth-child(3)').textContent = `🎯 ${goal.progress}% complete`;
+
+            // Render milestones if available
+            if (goal.milestones && goal.milestones.length > 0) {
+                const milestoneList = card.querySelector('.milestone-list');
+                milestoneList.innerHTML = goal.milestones.map(m => `
+                    <div class="milestone ${m.completed ? 'completed' : ''}">
+                        <span class="milestone-check">${m.completed ? '✓' : '○'}</span>
+                        <div class="milestone-info">
+                            <span>${m.title}</span>
+                            <span class="milestone-date">${m.completed ? 'Completed' : 'Pending'}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderOtherGoals(goals) {
+            const grid = document.querySelector('.goals-grid');
+            if (!grid) return;
+
+            grid.innerHTML = goals.map(goal => `
+                <div class="goal-card ${goal.progress === 100 ? 'completed' : ''}">
+                    <div class="goal-card-header">
+                        <span class="goal-icon">🎯</span>
+                        <span class="priority-badge ${goal.priority}">${goal.progress === 100 ? '✓ Completed' : goal.priority}</span>
+                    </div>
+                    <h3>${goal.title}</h3>
+                    <p>${goal.description || ''}</p>
+                    <div class="goal-card-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${goal.progress}%"></div>
+                        </div>
+                        <span>${goal.progress}%</span>
+                    </div>
+                    <div class="goal-card-meta">
+                        <span>📊 ${goal.priority} priority</span>
+                        <span>${goal.progress === 100 ? 'Done!' : 'In Progress'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+
+</html>

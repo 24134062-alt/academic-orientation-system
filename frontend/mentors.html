@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Mentors</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/community.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <!-- Orientation -->
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <!-- Learning -->
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <!-- Community -->
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item active">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>Find a Mentor</h1>
+                    <p class="subtitle">Get guidance from experts in your field</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search mentors...">
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Active Mentors</div>
+                    <div class="stat-value" id="activeMentorsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">My Mentors</div>
+                    <div class="stat-value" id="myMentorsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending Requests</div>
+                    <div class="stat-value" id="pendingMentorsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Sessions Completed</div>
+                    <div class="stat-value" id="sessionsCompletedCount">0</div>
+                </div>
+            </section>
+
+            <!-- Filter Tabs -->
+            <section class="filter-section">
+                <div class="filter-tabs">
+                    <button class="tab active">Recommended</button>
+                    <button class="tab">All Mentors</button>
+                    <button class="tab">My Mentors</button>
+                    <button class="tab">By Field</button>
+                </div>
+            </section>
+
+            <!-- My Current Mentors -->
+            <section class="network-section">
+                <div class="section-header">
+                    <h2>My Mentors</h2>
+                </div>
+
+                <div class="my-mentors-grid" id="myMentorsGrid">
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                        You haven't requested any mentors yet.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommended Mentors -->
+            <section class="network-section">
+                <div class="section-header">
+                    <h2>Recommended for You</h2>
+                    <span class="progress-badge">Based on: Study Abroad CS</span>
+                </div>
+
+                <div class="mentors-grid" id="recommendedMentors">
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                        Finding mentors that match your profile...
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="network-section">
+                <div class="section-header">
+                    <h2>How Mentorship Works</h2>
+                </div>
+
+                <div class="how-it-works">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Find a Match</h4>
+                        <p>Browse mentors by expertise, goals, or availability</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Send Request</h4>
+                        <p>Introduce yourself and explain your goals</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Schedule Sessions</h4>
+                        <p>Book 1-on-1 video calls at convenient times</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Grow Together</h4>
+                        <p>Get personalized guidance and track progress</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/mentors.js"></script>
+</body>
+
+</html>

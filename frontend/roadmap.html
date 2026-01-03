@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Roadmap</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/roadmap.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <!-- Orientation -->
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item active">Roadmap</a>
+                </div>
+
+                <!-- Learning -->
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <!-- Community -->
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>Your Roadmap</h1>
+                    <p class="subtitle">Academic & Career Decision Tree</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary">Export PDF</button>
+                    <button class="btn-primary">+ Add Branch</button>
+                </div>
+            </header>
+
+            <!-- Goal Summary -->
+            <section class="goal-summary">
+                <div class="goal-card main-goal" id="mainGoalSummary">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                        No main goal selected. Complete your orientation to see your roadmap!
+                    </div>
+                </div>
+            </section>
+
+            <!-- Full Decision Tree -->
+            <section class="roadmap-section">
+                <div class="section-header">
+                    <h2>Decision Tree</h2>
+                    <div class="tree-controls">
+                        <button class="control-btn" title="Zoom In">+</button>
+                        <button class="control-btn" title="Zoom Out">−</button>
+                        <button class="control-btn" title="Reset View">⟲</button>
+                    </div>
+                </div>
+
+                <div class="roadmap-tree-container" id="roadmapTreeContainer">
+                    <div style="text-align: center; padding: 60px; color: var(--text-muted);">
+                        Generating your personalized decision tree...
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="dot done"></span> Completed</span>
+                    <span class="legend-item"><span class="dot progress"></span> In Progress</span>
+                    <span class="legend-item"><span class="dot"></span> Todo</span>
+                    <span class="legend-item"><span class="dot alt"></span> Alternative Path</span>
+                </div>
+            </section>
+
+            <!-- Timeline View -->
+            <section class="timeline-section">
+                <div class="section-header">
+                    <h2>Timeline</h2>
+                    <span class="progress-badge">Next deadline in 45 days</span>
+                </div>
+
+                <div class="timeline" id="timelineContainer">
+                    <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        Your academic journey will appear here as you set goals.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/roadmap.js"></script>
+    <script src="src/utils/global-handlers.js"></script>
+</body>
+
+</html>

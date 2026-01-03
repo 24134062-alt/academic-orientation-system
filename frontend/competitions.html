@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Competitions</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/competitions.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item active">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="create-course.html" class="nav-item">Sell Course</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>Competitions</h1>
+                    <p class="subtitle">Discover and track academic competitions</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search competitions...">
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Registered</div>
+                    <div class="stat-value" id="registeredCompsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="completedCompsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Medals</div>
+                    <div class="stat-value" id="medalsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Points</div>
+                    <div class="stat-value" id="pointsValue">0</div>
+                </div>
+            </section>
+
+            <!-- Filter Tabs -->
+            <section class="filter-section">
+                <div class="filter-tabs">
+                    <button class="tab active">Upcoming</button>
+                    <button class="tab">My Competitions</button>
+                    <button class="tab">Past Results</button>
+                    <button class="tab">Browse All</button>
+                </div>
+            </section>
+
+            <!-- Upcoming Competitions -->
+            <section class="comp-section">
+                <div class="section-header">
+                    <h2>🔥 Upcoming Deadlines</h2>
+                </div>
+
+                <div class="comp-timeline">
+                    <!-- Loaded dynamically from api.js -->
+                    <p style="padding: 20px; color: var(--text-muted);">Loading upcoming competitions...</p>
+                </div>
+            </section>
+
+            <!-- My Achievements -->
+            <section class="comp-section">
+                <div class="section-header">
+                    <h2>🏆 My Achievements</h2>
+                    <a href="#" class="view-all">View all</a>
+                </div>
+
+                <div class="achievements-row" id="myAchievementsRow">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted); width: 100%;">
+                        No achievements yet. Start competing to earn medals!
+                    </div>
+                </div>
+            </section>
+
+            <!-- Browse Competitions -->
+            <section class="comp-section">
+                <div class="section-header">
+                    <h2>Browse by Category</h2>
+                </div>
+
+                <div class="category-grid">
+                    <div class="category-card gradient-purple">
+                        <h3>Programming</h3>
+                        <p class="count">12 competitions</p>
+                    </div>
+                    <div class="category-card gradient-blue">
+                        <h3>AI & Machine Learning</h3>
+                        <p class="count">8 competitions</p>
+                    </div>
+                    <div class="category-card gradient-green">
+                        <h3>Research</h3>
+                        <p class="count">6 competitions</p>
+                    </div>
+                    <div class="category-card gradient-orange">
+                        <h3>Data Science</h3>
+                        <p class="count">9 competitions</p>
+                    </div>
+                    <div class="category-card gradient-pink">
+                        <h3>Design & UX</h3>
+                        <p class="count">4 competitions</p>
+                    </div>
+                    <div class="category-card gradient-cyan">
+                        <h3>Startup & Innovation</h3>
+                        <p class="count">7 competitions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommended -->
+            <section class="comp-section">
+                <div class="section-header">
+                    <h2>💡 Recommended for You</h2>
+                    <span class="ai-badge">AI Matched</span>
+                </div>
+
+                <div class="comp-cards">
+                    <!-- Loaded dynamically from api.js -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/competitions.js"></script>
+</body>
+
+</html>

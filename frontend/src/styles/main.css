@@ -1,0 +1,605 @@
+/* ========================================
+   ACADEMIC ORIENTATION SYSTEM
+   Dark Minimal Theme
+   ======================================== */
+
+:root {
+    /* Colors - Dark & Muted */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #111117;
+    --bg-tertiary: #1a1a22;
+    --bg-hover: #222230;
+
+    --text-primary: #e5e5e7;
+    --text-secondary: #8b8b92;
+    --text-muted: #5c5c65;
+
+    --accent: #6366f1;
+    --accent-subtle: #4f46e5;
+    --accent-glow: rgba(99, 102, 241, 0.15);
+
+    --border: #2a2a35;
+    --border-light: #1f1f28;
+
+    /* Status Colors - Muted */
+    --done: #4ade80;
+    --progress: #fbbf24;
+    --todo: #4b5563;
+    --alt: #94a3b8;
+
+    /* Tags */
+    --tag-competition: #3b82f6;
+    --tag-course: #8b5cf6;
+    --tag-scholarship: #10b981;
+
+    /* Spacing */
+    --sidebar-width: 220px;
+    --radius: 6px;
+    --radius-lg: 10px;
+
+    /* Animations */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* ========================================
+   APP LAYOUT
+   ======================================== */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding: 0 12px;
+    margin-bottom: 32px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-item {
+    display: block;
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: all 0.15s ease;
+}
+
+.nav-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.nav-group {
+    margin-top: 16px;
+}
+
+.nav-label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 8px 12px 4px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--bg-tertiary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.user-role {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+
+.main {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 32px 40px;
+    max-width: 1200px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-primary:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-subtle);
+}
+
+/* ========================================
+   STATS CARDS
+   ======================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.stat-bar {
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* ========================================
+   SECTION HEADERS
+   ======================================== */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.progress-badge {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.view-all {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.view-all:hover {
+    color: var(--text-primary);
+}
+
+/* ========================================
+   DECISION TREE
+   ======================================== */
+
+.tree-section {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 40px;
+}
+
+.tree-container {
+    padding: 24px 0;
+    overflow-x: auto;
+}
+
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.tree-level {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.tree-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tree-line {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+}
+
+.tree-node {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-width: 140px;
+}
+
+.tree-node:hover {
+    border-color: var(--accent-subtle);
+    background: var(--bg-hover);
+}
+
+.tree-node.root {
+    background: var(--bg-primary);
+    border-color: var(--accent-subtle);
+}
+
+.tree-node.active {
+    border-color: var(--progress);
+}
+
+.tree-node.alt {
+    border-style: dashed;
+    opacity: 0.7;
+}
+
+.tree-node.alt:hover {
+    opacity: 1;
+}
+
+.node-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.node-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--todo);
+    flex-shrink: 0;
+}
+
+.node-status.done {
+    background: var(--done);
+}
+
+.node-status.progress {
+    background: var(--progress);
+}
+
+.node-text {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Tree Legend */
+.tree-legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--todo);
+}
+
+.dot.done {
+    background: var(--done);
+}
+
+.dot.progress {
+    background: var(--progress);
+}
+
+.dot.alt {
+    background: transparent;
+    border: 1px dashed var(--alt);
+}
+
+/* ========================================
+   RECOMMENDATIONS
+   ======================================== */
+
+.recommendations {
+    margin-bottom: 40px;
+}
+
+.rec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.rec-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    transition: all 0.15s ease;
+}
+
+.rec-card:hover {
+    border-color: var(--accent-subtle);
+}
+
+.rec-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.rec-tag.competition {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--tag-competition);
+}
+
+.rec-tag.course {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--tag-course);
+}
+
+.rec-tag.scholarship {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--tag-scholarship);
+}
+
+.rec-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.rec-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.rec-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.match {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rec-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        padding: 16px 8px;
+    }
+
+    .logo,
+    .nav-item,
+    .user-info {
+        display: none;
+    }
+
+    .main {
+        margin-left: 60px;
+        padding: 24px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .rec-grid,
+    .courses-grid,
+    .people-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tree-level {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 16px;
+    }
+}

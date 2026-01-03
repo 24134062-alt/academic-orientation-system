@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - My Learning</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/courses.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <!-- Orientation -->
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <!-- Learning -->
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item active">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <!-- Community -->
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>My Learning</h1>
+                    <p class="subtitle">Track your enrolled courses</p>
+                </div>
+                <a href="courses.html" class="btn-primary">+ Browse Courses</a>
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Enrolled</div>
+                    <div class="stat-value" id="enrolledCount">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="enrolledBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">In Progress</div>
+                    <div class="stat-value" id="inProgressCount">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="inProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="completedCount">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="completedBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Hours</div>
+                    <div class="stat-value" id="totalHoursValue">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="hoursBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter Tabs -->
+            <section class="filter-section">
+                <div class="filter-tabs">
+                    <button class="tab active">All (5)</button>
+                    <button class="tab">In Progress (3)</button>
+                    <button class="tab">Completed (2)</button>
+                </div>
+            </section>
+
+            <div id="myCoursesList">
+                <div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                    <div style="font-size: 48px; margin-bottom: 16px;">📚</div>
+                    <h3 style="font-size: 18px; margin-bottom: 8px; color: var(--text-secondary);">No courses enrolled
+                    </h3>
+                    <p style="font-size: 14px;">Browse our catalog and start your learning journey!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/my-learning.js"></script>
+</body>
+
+</html>

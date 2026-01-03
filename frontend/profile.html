@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Profile</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <!-- Orientation -->
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <!-- Learning -->
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <!-- Community -->
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item active">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <!-- Profile Header -->
+            <section class="profile-header">
+                <div class="profile-cover"></div>
+                <div class="profile-info">
+                    <div class="profile-avatar-large">JD</div>
+                    <div class="profile-details" id="profileDetails">
+                        <h1 id="profileName">Loading...</h1>
+                        <p class="profile-title" id="profileTitle">Please wait...</p>
+                        <p class="profile-bio" id="profileBio"></p>
+                        <div class="profile-meta" id="profileMeta">
+                            <!-- Location, Year, Joined Date -->
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-edit">✏️ Edit Profile</button>
+                        <button class="btn-share">🔗 Share</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Overview -->
+            <section class="profile-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-value">3.75</div>
+                        <div class="stat-label">GPA</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Courses</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔬</div>
+                    <div class="stat-info">
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Research Papers</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Competitions</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💼</div>
+                    <div class="stat-info">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <div class="stat-value">48</div>
+                        <div class="stat-label">Connections</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Tabs -->
+            <section class="filter-section">
+                <div class="filter-tabs">
+                    <button class="tab active">Overview</button>
+                    <button class="tab">Education</button>
+                    <button class="tab">Experience</button>
+                    <button class="tab">Achievements</button>
+                    <button class="tab">Skills</button>
+                    <button class="tab">Security</button>
+                </div>
+            </section>
+
+            <!-- Security Section (Hidden by default) -->
+            <section id="security-section" class="profile-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Account Security</h2>
+                </div>
+                <div class="auth-card"
+                    style="max-width: 500px; padding: 24px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                    <h3 style="margin-bottom: 16px; font-size: 16px;">Update Password</h3>
+                    <div id="password-msg" class="message"
+                        style="margin-bottom: 16px; padding: 12px; border-radius: var(--radius); display: none;"></div>
+                    <form id="change-password-form">
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 13px; margin-bottom: 8px;">Current Password</label>
+                            <input type="password" id="old-password" required
+                                style="width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 13px; margin-bottom: 8px;">New Password</label>
+                            <input type="password" id="new-password" required minlength="8"
+                                style="width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 13px; margin-bottom: 8px;">Confirm New
+                                Password</label>
+                            <input type="password" id="confirm-new-password" required
+                                style="width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+                        </div>
+                        <button type="submit" class="btn-primary" style="padding: 12px 24px;">Update Password</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Goals Progress -->
+            <section class="profile-section">
+                <div class="section-header">
+                    <h2>Current Goals</h2>
+                    <a href="goals.html" class="view-all">View all</a>
+                </div>
+
+                <div class="goals-grid" id="profileGoalsGrid">
+                    <div style="grid-column: 1/-1; text-align: center; padding: 20px; color: var(--text-muted);">
+                        No active goals found.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements -->
+            <section class="profile-section">
+                <div class="section-header">
+                    <h2>Achievements</h2>
+                </div>
+
+                <div class="achievements-grid" id="profileAchievementsGrid">
+                    <div style="grid-column: 1/-1; text-align: center; padding: 20px; color: var(--text-muted);">
+                        No achievements listed yet.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="profile-section">
+                <div class="section-header">
+                    <h2>Skills & Expertise</h2>
+                </div>
+
+                <div class="skills-container" id="profileSkillsContainer">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted); width: 100%;">
+                        Skills not updated yet.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="profile-section">
+                <div class="section-header">
+                    <h2>Recent Activity</h2>
+                </div>
+
+                <div class="activity-timeline" id="profileActivityTimeline">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                        No recent activity found.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="btn-close" id="closeProfileModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-profile-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="edit-name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Institution / University</label>
+                        <input type="text" id="edit-institution" placeholder="e.g. HCMUT">
+                    </div>
+                    <div class="form-group">
+                        <label>Academic Year</label>
+                        <select id="edit-year">
+                            <option value="1">Year 1</option>
+                            <option value="2">Year 2</option>
+                            <option value="3">Year 3</option>
+                            <option value="4">Year 4</option>
+                            <option value="5">Year 5+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Bio (Short summary)</label>
+                        <textarea id="edit-bio" maxlength="150" placeholder="Tell us about your goals..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Current GPA</label>
+                        <input type="number" id="edit-gpa" step="0.01" min="0" max="4.0" placeholder="e.g. 3.5">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel" id="cancelProfileEdit">Cancel</button>
+                        <button type="submit" class="btn-save">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/profile.js"></script>
+</body>
+
+</html>

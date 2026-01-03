@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Projects</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/projects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <!-- Orientation -->
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <!-- Learning -->
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item active">Projects</a>
+                </div>
+
+                <!-- Community -->
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>Projects</h1>
+                    <p class="subtitle">Manage your academic projects</p>
+                </div>
+                <button class="btn-primary">+ New Project</button>
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Projects</div>
+                    <div class="stat-value" id="totalProjectsCount">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">In Progress</div>
+                    <div class="stat-value" id="inProgressProjectsCount">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="completedProjectsCount">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Linked to Goals</div>
+                    <div class="stat-value" id="linkedProjectsCount">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Grid -->
+            <section class="projects-section">
+                <div class="section-header">
+                    <h2>Your Projects</h2>
+                    <div class="filter-tabs">
+                        <button class="tab active">All</button>
+                        <button class="tab">In Progress</button>
+                        <button class="tab">Completed</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Add New Project Card -->
+                    <div class="project-card add-new">
+                        <div class="add-icon">+</div>
+                        <span>Create New Project</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related Courses Tree - VS Code Style -->
+            <section class="courses-tree-section">
+                <div class="section-header">
+                    <h2>Related Courses & Subjects</h2>
+                    <span class="progress-badge">Based on your goals</span>
+                </div>
+
+                <div class="vscode-tree" id="coursesTreeContainer">
+                    <div style="text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px;">
+                        Mapping your academic path...
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="tree-icon">🎯</span> Goal</span>
+                    <span class="legend-item"><span class="tree-icon">📁</span> Category</span>
+                    <span class="legend-item"><span class="tree-icon">📘</span> Course</span>
+                    <span class="legend-item"><span class="tree-icon">💻</span> Project</span>
+                    <span class="legend-item"><span class="tree-icon">📑</span> Paper</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/projects.js"></script>
+    <script src="src/utils/global-handlers.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Network</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/community.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item">Dashboard</a>
+
+                <!-- Orientation -->
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <!-- Learning -->
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <!-- Community -->
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item active">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>Network</h1>
+                    <p class="subtitle">Connect with peers sharing similar goals</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search people...">
+                    </div>
+                    <!-- Notification Bell -->
+                    <div class="notification-wrapper">
+                        <button class="notification-btn">
+                            <span class="notification-icon">🔔</span>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <div class="notification-dropdown">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <button class="mark-read-btn">Mark all read</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                <!-- Notifications will be loaded dynamically -->
+                                <div
+                                    style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 14px;">
+                                    No new notifications
+                                </div>
+                            </div>
+                            <div class="notification-footer">
+                                <a href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Messages Icon -->
+                    <button class="messages-btn">
+                        <span class="message-icon">💬</span>
+                        <span class="message-badge">2</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Connections</div>
+                    <div class="stat-value" id="connectionsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value" id="pendingCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Groups</div>
+                    <div class="stat-value" id="groupsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Messages</div>
+                    <div class="stat-value" id="messagesCount">0</div>
+                </div>
+            </section>
+
+            <!-- Filter Tabs -->
+            <section class="filter-section">
+                <div class="filter-tabs">
+                    <button class="tab active">Suggested</button>
+                    <button class="tab">Connections</button>
+                    <button class="tab">Pending</button>
+                    <button class="tab">Groups</button>
+                </div>
+                <!-- Feed Filters -->
+                <div class="feed-filters">
+                    <select class="filter-select">
+                        <option value="recent">📅 Most Recent</option>
+                        <option value="popular">🔥 Most Popular</option>
+                        <option value="connections">👥 From Connections Only</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Suggested Connections -->
+            <section class="network-section">
+                <div class="section-header">
+                    <h2>People with Similar Goals</h2>
+                    <span class="progress-badge">Based on: Study Abroad CS</span>
+                </div>
+
+                <div class="people-grid" id="suggestedPeople">
+                    <!-- Dynamic suggested connections -->
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                        Finding people with similar goals...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Groups -->
+            <section class="network-section">
+                <div class="section-header">
+                    <h2>Study Groups</h2>
+                    <a href="#" class="view-all">View all</a>
+                </div>
+
+                <div class="groups-grid" id="studyGroups">
+                    <!-- Dynamic study groups -->
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                        Loading groups...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Discussion Threads -->
+            <section class="network-section">
+                <div class="section-header">
+                    <h2>Discussions</h2>
+                    <button class="btn-primary">+ New Post</button>
+                </div>
+
+                <!-- Post Composer -->
+                <div class="post-composer">
+                    <div class="composer-avatar">JD</div>
+                    <div class="composer-input">
+                        <textarea placeholder="Share your thoughts, ask questions, or post updates..."></textarea>
+                        <div class="composer-actions">
+                            <div class="composer-tools">
+                                <button class="tool-btn" title="Image">🖼️</button>
+                                <button class="tool-btn" title="Link">🔗</button>
+                                <button class="tool-btn" title="Poll">📊</button>
+                            </div>
+                            <button class="btn-post">Post</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="postsFeed">
+                    <!-- Empty State -->
+                    <div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                        <div style="font-size: 48px; margin-bottom: 16px;">💬</div>
+                        <h3 style="font-size: 18px; margin-bottom: 8px; color: var(--text-secondary);">No posts yet</h3>
+                        <p style="font-size: 14px;">Be the first to share your thoughts with the community!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Trending Sidebar -->
+        <aside class="trending-sidebar">
+            <!-- Trending Hashtags -->
+            <div class="trending-section">
+                <h3>🔥 Trending Topics</h3>
+                <div class="trending-list" id="trendingTopics">
+                    <div style="padding: 10px; color: var(--text-muted); font-size: 14px;">
+                        No trends found
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Members -->
+            <div class="trending-section">
+                <h3>⭐ Most Active</h3>
+                <div class="active-members-list" id="activeMembers">
+                    <div style="padding: 10px; color: var(--text-muted); font-size: 14px;">
+                        No active members
+                    </div>
+                </div>
+            </div>
+
+            <!-- This Week Stats -->
+            <div class="trending-section">
+                <h3>📊 This Week</h3>
+                <div class="week-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">New Posts</span>
+                        <span class="stat-value">234</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">New Members</span>
+                        <span class="stat-value">48</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Discussions</span>
+                        <span class="stat-value">92</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/network.js"></script>
+    <script src="src/utils/global-handlers.js"></script>
+</body>
+
+</html>

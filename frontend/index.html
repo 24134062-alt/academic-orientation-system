@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadPath - Academic Orientation</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AcadPath</div>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-item active">Dashboard</a>
+
+                <div class="nav-group">
+                    <span class="nav-label">Orientation</span>
+                    <a href="goals.html" class="nav-item">Goals</a>
+                    <a href="roadmap.html" class="nav-item">Roadmap</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Learning</span>
+                    <a href="competitions.html" class="nav-item">Competitions</a>
+                    <a href="courses.html" class="nav-item">Courses</a>
+                    <a href="my-learning.html" class="nav-item">My Learning</a>
+                    <a href="projects.html" class="nav-item">Projects</a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Community</span>
+                    <a href="profile.html" class="nav-item">Profile</a>
+                    <a href="network.html" class="nav-item">Network</a>
+                    <a href="mentors.html" class="nav-item">Mentors</a>
+                </div>
+            </nav>
+
+            <div class="user">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Track your progress</p>
+                </div>
+                <button class="btn-primary">+ Add Goal</button>
+            </header>
+
+            <!-- Global Opportunities Banner -->
+            <section class="hero-banner" style="
+                background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+                border-radius: var(--radius-lg);
+                padding: 60px 40px;
+                margin-bottom: 32px;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+                border: 1px solid var(--border);
+            ">
+                <div style="position: relative; z-index: 2;">
+                    <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 16px; color: #fff;">Study Abroad
+                        Opportunities</h2>
+                    <p
+                        style="font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        Connect with international programs, scholarships, and universities across the globe</p>
+                    <div style="display: flex; gap: 16px; justify-content: center;">
+                        <a href="courses.html"
+                            style="background: var(--accent); color: var(--bg-primary); padding: 12px 28px; border-radius: var(--radius); font-weight: 600; text-decoration: none; transition: opacity 0.2s;"
+                            onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">Browse
+                            Programs</a>
+                        <a href="competitions.html"
+                            style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 28px; border-radius: var(--radius); font-weight: 600; text-decoration: none; transition: background 0.2s;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.25)'"
+                            onmouseout="this.style.background='rgba(255,255,255,0.15)'">Find Competitions</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">GPA</div>
+                    <div class="stat-value" id="userGPA">0.0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="gpaBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Research</div>
+                    <div class="stat-value" id="researchStats">0/0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="researchBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Competitions</div>
+                    <div class="stat-value" id="compsStats">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="compsBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Projects</div>
+                    <div class="stat-value" id="projectsStats">0</div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="projectsBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Decision Tree -->
+            <section class="tree-section">
+                <div class="section-header">
+                    <h2>Your Roadmap</h2>
+                    <span class="progress-badge">45% complete</span>
+                </div>
+
+                <div class="tree-container" id="dashboardTreeContainer">
+                    <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        Loading your roadmap...
+                    </div>
+                </div>
+
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="dot done"></span> Completed</span>
+                    <span class="legend-item"><span class="dot progress"></span> In Progress</span>
+                    <span class="legend-item"><span class="dot"></span> Todo</span>
+                    <span class="legend-item"><span class="dot alt"></span> Alternative</span>
+                </div>
+            </section>
+
+            <!-- Recommendations -->
+            <section class="recommendations">
+                <div class="section-header">
+                    <h2>Recommendations</h2>
+                    <a href="#" class="view-all">View all</a>
+                </div>
+
+                <div class="rec-grid" id="recommendationsGrid">
+                    <div
+                        style="grid-column: 1/-1; text-align: center; padding: 20px; color: var(--text-muted); font-size: 14px;">
+                        Looking for opportunities tailored for you...
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/utils/app.js"></script>
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/components.js"></script>
+    <script src="src/utils/global-handlers.js"></script>
+</body>
+
+</html>

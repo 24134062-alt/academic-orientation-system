@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Learning - AcadPath</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/course-view.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <div class="learning-container">
+        <!-- Sidebar: Curriculum -->
+        <aside class="learning-sidebar">
+            <div class="sidebar-header">
+                <a href="my-learning.html" class="btn-back">← Back</a>
+                <h1 id="sidebarCourseTitle">Couse Title</h1>
+                <div class="course-progress-compact">
+                    <div class="progress-bar-mini">
+                        <div class="progress-fill" id="totalProgress" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText">0% Complete</span>
+                </div>
+            </div>
+
+            <div class="curriculum-list" id="curriculumList">
+                <div class="curriculum-skeleton">
+                    <div class="skeleton-item"></div>
+                    <div class="skeleton-item"></div>
+                    <div class="skeleton-item"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="learning-content">
+            <header class="content-header">
+                <div class="lesson-navigation">
+                    <button class="btn-nav" id="prevLesson">← Previous</button>
+                    <span id="currentLessonTitle">Select a lesson to start</span>
+                    <button class="btn-nav" id="nextLesson">Next →</button>
+                </div>
+                <div class="lesson-actions">
+                    <button class="btn-complete" id="markCompleteBtn">Submit Lesson</button>
+                </div>
+            </header>
+
+            <div class="content-viewer" id="contentViewer">
+                <div class="player-placeholder">
+                    <span class="icon">📖</span>
+                    <h3>Ready to learn?</h3>
+                    <p>Select a lesson from the sidebar to begin your journey.</p>
+                </div>
+            </div>
+
+            <div class="lesson-details" id="lessonDetails">
+                <!-- Additional lesson info or resources -->
+            </div>
+        </main>
+    </div>
+
+    <script src="src/utils/api.js"></script>
+    <script src="src/utils/course-view.js"></script>
+</body>
+
+</html>
