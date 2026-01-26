@@ -4,7 +4,7 @@
  */
 
 const PlatformAPI = {
-    baseURL: 'http://localhost:8000',
+    baseURL: window.API_ROOT || 'http://localhost:8000',
 
     // Helper to make requests
     async request(endpoint, options = {}) {

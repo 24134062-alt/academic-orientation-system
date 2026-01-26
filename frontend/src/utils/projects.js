@@ -17,16 +17,6 @@ const ProjectsApp = {
         }
     },
 
-    async loadProjects() {
-        try {
-            const projects = await AcadPath.api.fetch('/projects');
-            this.projects = projects || this.getMockProjects();
-            console.log('Projects loaded:', this.projects);
-        } catch (error) {
-            console.error('Failed to load projects:', error);
-            this.projects = this.getMockProjects();
-        }
-    },
 
     setupEventListeners() {
         // Filter tabs
@@ -366,45 +356,50 @@ const ProjectsApp = {
         document.body.insertAdjacentHTML('beforeend', modal);
     },
 
+    async loadProjects() {
+        try {
+            const projects = await window.api.getProjects();
+            this.projects = projects || [];
+            console.log('Projects loaded:', this.projects);
+        } catch (error) {
+            console.error('Failed to load projects:', error);
+            this.projects = this.getMockProjects();
+            window.AcadPath.notifications.warning('Offline Mode', 'Showing sample projects because we couldn\'t connect to the server.');
+        }
+    },
+
     createProject(event) {
         const formData = new FormData(event.target);
         const technologies = formData.get('technologies') ?
             formData.get('technologies').split(',').map(t => t.trim()).filter(t => t) : [];
 
-        const initialTasks = formData.get('initial_tasks') ?
-            formData.get('initial_tasks').split('\n').map(t => t.trim()).filter(t => t) : [];
-
         const newProject = {
-            id: 'proj_' + Date.now(),
             title: formData.get('title'),
             description: formData.get('description') || '',
-            is_research: formData.get('is_research') === 'true',
-            priority: formData.get('priority') || 'medium',
-            technologies: technologies,
-            github_url: formData.get('github_url') || null,
-            status: 'in-progress',
+            status: 'active',
             progress: 0,
-            linked_goal_id: formData.get('linked_goal') || null,
-            start_date: formData.get('start_date') || new Date().toISOString(),
-            deadline: formData.get('deadline') || null,
-            initial_tasks: initialTasks,
-            created_at: new Date().toISOString()
+            technologies: technologies,
+            goal_id: formData.get('linked_goal') || null
         };
 
-        this.projects.push(newProject);
+        window.api.fetch('/projects', {
+            method: 'POST',
+            body: JSON.stringify(newProject)
+        }).then(response => {
+            window.AcadPath.notifications.success('Project Created', `Project "${newProject.title}" has been saved.`);
+            this.loadProjects().then(() => this.render());
+            document.getElementById('projectModal').remove();
 
-        // Save to localStorage
-        localStorage.setItem('acadpath_projects', JSON.stringify(this.projects));
-
-        this.render();
-
-        document.getElementById('projectModal').remove();
-        window.showNotification(`Project "${newProject.title}" created successfully!`, 'success');
-
-        // Redirect to project detail after 1.5 seconds
-        setTimeout(() => {
-            window.location.href = `project-detail.html?id=${newProject.id}`;
-        }, 1500);
+            // Redirect to project detail after 1.5 seconds
+            setTimeout(() => {
+                if (response && response.id) {
+                    window.location.href = `project-detail.html?id=${response.id}`;
+                }
+            }, 1500);
+        }).catch(error => {
+            console.error('Failed to create project:', error);
+            window.AcadPath.notifications.error('Error', 'Failed to create project on the server.');
+        });
     }
 };
 

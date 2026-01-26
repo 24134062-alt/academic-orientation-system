@@ -5,34 +5,49 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // Add Goal button (index.html, goals.html)
-    const addGoalBtns = document.querySelectorAll('button.btn-primary');
+    const addGoalBtns = document.querySelectorAll('button.btn-primary, .btn-primary');
     addGoalBtns.forEach(btn => {
         if (btn.textContent.includes('Add Goal')) {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 const title = prompt('Goal title:');
                 if (!title) return;
 
                 const description = prompt('Description (optional):') || '';
 
-                showNotification('Feature coming soon! Goals will be saved to your profile.', 'info');
+                try {
+                    const response = await window.api.createGoal({
+                        title,
+                        description,
+                        priority: 'medium',
+                        is_primary: false
+                    });
+
+                    if (response && response.id) {
+                        window.AcadPath.notifications.success('Goal Added', 'Success! Refreshing your dashboard...');
+                        setTimeout(() => window.location.reload(), 1500);
+                    }
+                } catch (error) {
+                    console.error('Failed to create goal:', error);
+                    window.AcadPath.notifications.error('Error', 'Failed to save your goal. Please check your connection.');
+                }
             });
         }
 
         if (btn.textContent.includes('Add Branch')) {
             btn.addEventListener('click', () => {
-                showNotification('Feature coming soon! You can add alternative paths to your roadmap.', 'info');
+                window.AcadPath.notifications.info('Coming Soon', 'Roadmap branching will be available in the next update!');
             });
         }
 
         if (btn.textContent.includes('New Project')) {
             btn.addEventListener('click', () => {
-                showNotification('Feature coming soon! Project creation will be available soon.', 'info');
+                window.AcadPath.notifications.info('Coming Soon', 'Project collaboration features are currently under development.');
             });
         }
 
         if (btn.textContent.includes('New Post')) {
             btn.addEventListener('click', () => {
-                showNotification('Feature coming soon! You can share your thoughts with the community.', 'info');
+                window.AcadPath.notifications.info('Coming Soon', 'The community forum is launching next month!');
             });
         }
     });
@@ -43,62 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (link.getAttribute('href') === '#') {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                showNotification('Feature coming soon!', 'info');
+                window.AcadPath.notifications.info('View All', 'Full list view is coming soon!');
             });
         }
     });
 });
-
-// Notification helper
-function showNotification(message, type = 'success') {
-    const notification = document.createElement('div');
-    notification.style.cssText = `
-        position: fixed;
-        top: 24px;
-        right: 24px;
-        background: ${type === 'success' ? '#22c55e' : type === 'error' ? '#ef4444' : '#3b82f6'};
-        color: white;
-        padding: 16px 24px;
-        border-radius: 8px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        z-index: 10000;
-        font-size: 14px;
-        font-weight: 500;
-        animation: slideIn 0.3s ease;
-    `;
-    notification.textContent = message;
-
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        @keyframes slideOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(style);
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
-}
-
-// Export for global use
-window.showNotification = showNotification;

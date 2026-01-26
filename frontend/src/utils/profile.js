@@ -151,10 +151,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     await AcadPath.api.updateProfile(updatedData);
 
                     // Show success and reload
-                    alert('Profile updated successfully!');
-                    window.location.reload();
+                    window.AcadPath.notifications.success('Profile Updated', 'Your changes have been saved.');
+                    setTimeout(() => window.location.reload(), 1500);
                 } catch (error) {
-                    alert('Error updating profile: ' + error.message);
+                    window.AcadPath.notifications.error('Update Failed', error.message);
                 } finally {
                     const btn = editForm.querySelector('button[type="submit"]');
                     btn.textContent = 'Save Changes';

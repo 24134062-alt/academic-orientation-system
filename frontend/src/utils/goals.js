@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div style="font-size: 48px; margin-bottom: 20px;">🎯</div>
                     <h3>No goals set yet</h3>
                     <p style="color: var(--text-muted); margin-bottom: 24px;">Start by defining your first academic milestone.</p>
-                    <button class="btn-primary" onclick="alert('Feature coming soon!')">+ Add New Goal</button>
+                    <button class="btn-primary" id="addGoalEmpty">+ Add New Goal</button>
                 </div>
             `;
             return;

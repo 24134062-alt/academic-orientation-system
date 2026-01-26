@@ -185,7 +185,7 @@ const notifications = {
     async handleClick(notificationId) {
         // Mark as read
         try {
-            await fetch(`http://localhost:8000/api/notifications/${notificationId}/read`, {
+            await fetch(`${window.API_BASE || 'http://localhost:8000/api'}/notifications/${notificationId}/read`, {
                 method: 'PUT'
             });
         } catch (error) {
@@ -200,10 +200,10 @@ const notifications = {
     // Load notifications from API
     async load() {
         try {
-            const token = localStorage.getItem('acadpath_token');
+            const token = localStorage.getItem('access_token'); // Fix token name consistency
             if (!token) return [];
 
-            const response = await fetch('http://localhost:8000/api/notifications', {
+            const response = await fetch(`${window.API_BASE || 'http://localhost:8000/api'}/notifications`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
 

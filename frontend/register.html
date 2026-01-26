@@ -36,6 +36,7 @@
             font-weight: 700;
             background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 8px;
         }
@@ -237,7 +238,7 @@
             };
 
             try {
-                const response = await fetch('http://localhost:8000/auth/register', {
+                const response = await fetch(`${window.API_ROOT || 'http://localhost:8000'}/auth/register`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

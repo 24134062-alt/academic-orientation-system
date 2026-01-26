@@ -30,7 +30,10 @@ async function loadUserInfo() {
     if (!token) return;
 
     try {
-        const response = await fetch('http://localhost:8000/auth/me', {
+        // Use dynamic API_BASE if available, otherwise fallback
+        const baseUrl = window.API_BASE || (window.location.hostname === 'localhost' ? 'http://localhost:8000' : window.location.origin);
+
+        const response = await fetch(`${baseUrl}/auth/me`, {
             headers: {
                 'Authorization': `Bearer ${token}`
             }

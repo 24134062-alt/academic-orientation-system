@@ -136,6 +136,14 @@ class PlatformCourseCreate(BaseModel):
     course_info: CourseCreate
     modules: List[ModuleSchema] = []
 
+class ProjectCreate(BaseModel):
+    title: str
+    description: Optional[str] = None
+    status: str = "active"
+    progress: int = 0
+    technologies: List[str] = []
+    goal_id: Optional[str] = None
+
 # ========================================
 # STARTUP
 # ========================================
@@ -227,14 +235,13 @@ async def forgot_password(data: ForgotPassword):
         
         # In real app: Send email with token
         # Simulation: Log to terminal for developer
-        reset_link = f"http://localhost:8000/reset-password.html?token={reset_token}"
+        # Note: In production, this should come from configuration
+        reset_link = f"/reset-password.html?token={reset_token}"
         print("\n" + "="*50)
         print(f"📧 PASSWORD RESET EMAIL (SIMULATION)")
         print(f"To: {data.email}")
         print(f"Link: {reset_link}")
         print("="*50 + "\n")
-        
-        return {"message": "If this email is registered, a reset link has been sent.", "token_hint": reset_token}
     
     return {"message": "If this email is registered, a reset link has been sent."}
 
@@ -612,9 +619,10 @@ async def get_enrolled_courses(user_id: str):
     return result
 
 @app.post("/api/courses/{course_id}/enroll")
-async def enroll_course(course_id: str, user_id: str = "user_1"):
+async def enroll_course(course_id: str, current_user: TokenData = Depends(get_current_user)):
     db = SessionLocal()
     # Check if already enrolled
+    user_id = current_user.user_id
     existing = db.query(DBEnrolledCourse).filter(
         DBEnrolledCourse.user_id == user_id,
         DBEnrolledCourse.course_id == course_id
@@ -642,10 +650,10 @@ async def enroll_course(course_id: str, user_id: str = "user_1"):
 # ========================================
 
 @app.get("/api/projects")
-async def get_projects(user_id: str = "user_1"):
+async def get_projects(current_user: TokenData = Depends(get_current_user)):
     """Get all projects for a user"""
     db = SessionLocal()
-    projects = db.query(DBProject).filter(DBProject.user_id == user_id).all()
+    projects = db.query(DBProject).filter(DBProject.user_id == current_user.user_id).all()
     db.close()
     
     return [{
@@ -656,6 +664,29 @@ async def get_projects(user_id: str = "user_1"):
         "github_url": p.github_url, "demo_url": p.demo_url,
         "technologies": p.technologies or []
     } for p in projects]
+
+@app.post("/api/projects")
+async def create_project(project: ProjectCreate, current_user: TokenData = Depends(get_current_user)):
+    """Create a new project"""
+    db = SessionLocal()
+    
+    new_project = DBProject(
+        id=str(uuid4()),
+        user_id=current_user.user_id,
+        title=project.title,
+        description=project.description,
+        status=project.status,
+        progress=project.progress,
+        tags=project.technologies,
+        goal_id=project.goal_id
+    )
+    db.add(new_project)
+    db.commit()
+    
+    project_id = new_project.id
+    db.close()
+    
+    return {"message": "Project created", "id": project_id}
 
 # ========================================
 # NOTIFICATIONS ROUTES
@@ -776,8 +807,9 @@ async def get_threads(tag: Optional[str] = None):
 # DASHBOARD ROUTE
 # ========================================
 
-@app.get("/api/users/{user_id}/dashboard")
-async def get_dashboard(user_id: str):
+@app.get("/api/dashboard")
+async def get_dashboard(current_user: TokenData = Depends(get_current_user)):
+    user_id = current_user.user_id
     db = SessionLocal()
     user = db.query(DBUser).filter(DBUser.id == user_id).first()
     

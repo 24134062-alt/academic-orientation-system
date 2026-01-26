@@ -2,6 +2,7 @@
 // Kết nối Frontend với Backend API
 
 let API_BASE = 'http://localhost:8000/api';
+window.API_BASE = API_BASE;
 
 // ========================================
 // API CLIENT
@@ -190,11 +191,13 @@ const api = {
 // CONFIG
 // ========================================
 
-API_BASE = (
-    window.ACADPATH_API_URL || // Set in production via config
-    (window.location.hostname === 'localhost' ? 'http://localhost:8000' : window.location.origin) +
-    '/api'
+const ROOT = (
+    window.location.hostname === 'localhost' ? 'http://localhost:8000' : window.location.origin
 );
+API_BASE = (window.ACADPATH_API_URL || (ROOT + '/api'));
+window.API_ROOT = ROOT;
+window.API_BASE = API_BASE;
+window.api = api;
 
 // ========================================
 // UI HELPERS
